@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
   <title>Checklist Carvi Premium · Alinhamento</title>
-  <!-- Font Awesome & jsPDF -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
@@ -13,7 +12,6 @@
       --laranja-escuro: #e66000;
       --fundo-cinza: #2d2d2d;
       --cinza-claro: #3a3a3a;
-      --branco: #f8f9fa;
     }
 
     * {
@@ -32,13 +30,12 @@
     }
 
     .app-container {
-      max-width: 900px;
+      max-width: 950px;
       width: 100%;
       margin: 0 auto;
       padding: 16px 12px;
     }
 
-    /* Cabeçalho com logo */
     .header {
       display: flex;
       align-items: center;
@@ -48,7 +45,6 @@
       padding: 12px 20px;
       border-radius: 60px;
       box-shadow: 0 6px 14px rgba(0,0,0,0.3);
-      position: relative;
     }
 
     .logo-header {
@@ -98,7 +94,6 @@
       transform: scale(1.05);
     }
 
-    /* Formulário principal */
     .checklist-form {
       background: var(--fundo-cinza);
       border-radius: 28px;
@@ -125,12 +120,6 @@
       color: var(--laranja-carvi);
       text-transform: uppercase;
       letter-spacing: 0.5px;
-    }
-
-    .grid-2col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px 20px;
     }
 
     .checkbox-group {
@@ -163,7 +152,7 @@
       margin-bottom: 5px;
       color: #ddd;
     }
-    .input-field input, .input-field select {
+    .input-field input {
       width: 100%;
       padding: 12px 16px;
       background: #2a2a2a;
@@ -173,7 +162,7 @@
       font-size: 16px;
       transition: 0.2s;
     }
-    .input-field input:focus, .input-field select:focus {
+    .input-field input:focus {
       border-color: var(--laranja-carvi);
       outline: none;
       background: #1e1e1e;
@@ -196,7 +185,28 @@
       margin-top: 20px;
     }
 
-    /* Botões */
+    /* Seção de conceitos técnicos */
+    .conceitos-box {
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 10px;
+      border: 1px solid var(--laranja-carvi);
+    }
+    .conceitos-box h3 {
+      color: var(--laranja-carvi);
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+    .conceitos-box p {
+      margin-bottom: 12px;
+      line-height: 1.5;
+      color: #ddd;
+    }
+    .conceitos-box strong {
+      color: white;
+    }
+
     .action-buttons {
       display: flex;
       gap: 16px;
@@ -220,21 +230,14 @@
       box-shadow: 0 8px 18px rgba(0,0,0,0.3);
       color: white;
     }
-    .btn-whatsapp {
-      background: #25D366;
-    }
-    .btn-pdf {
-      background: var(--laranja-carvi);
-    }
+    .btn-whatsapp { background: #25D366; }
+    .btn-pdf { background: var(--laranja-carvi); }
     .btn:hover {
       transform: translateY(-3px);
       filter: brightness(1.15);
     }
-    .btn i {
-      font-size: 24px;
-    }
+    .btn i { font-size: 24px; }
 
-    /* Rodapé */
     .footer-note {
       text-align: center;
       margin-top: 16px;
@@ -242,9 +245,7 @@
       font-size: 13px;
     }
 
-    /* Responsivo */
     @media (max-width: 600px) {
-      .grid-2col { grid-template-columns: 1fr; }
       .assinatura-row { grid-template-columns: 1fr; }
       .header h1 { font-size: 20px; }
       .btn { font-size: 16px; padding: 16px; }
@@ -253,17 +254,16 @@
 </head>
 <body>
 <div class="app-container">
-  <!-- Cabeçalho com logo e botão limpar -->
   <div class="header">
     <div class="logo-header">
       <img src="https://i.imgur.com/eVThwv0.png" alt="Carvi Logo">
     </div>
     <h1>CHECKLIST CARVI PREMIUM <span>Alinhamento Automotivo</span></h1>
-    <button class="clear-btn" id="limparDadosBtn" title="Limpar todos os dados salvos"><i class="fas fa-trash-alt"></i></button>
+    <button class="clear-btn" id="limparDadosBtn" title="Limpar todos os dados"><i class="fas fa-trash-alt"></i></button>
   </div>
 
-  <!-- Formulário -->
   <form class="checklist-form" id="checklistForm">
+    <!-- Seções 1 a 6 (já existentes, mantidas iguais) -->
     <!-- 1. Sintomas -->
     <div class="section">
       <div class="section-title"><i class="fas fa-exclamation-triangle"></i> 1. Sintomas do Cliente</div>
@@ -303,7 +303,7 @@
       </div>
     </div>
 
-    <!-- 4. Geometria (Máquina) -->
+    <!-- 4. Geometria -->
     <div class="section">
       <div class="section-title"><i class="fas fa-ruler-combined"></i> 4. Geometria (Máquina)</div>
       <div class="geometria-row">
@@ -326,7 +326,7 @@
       </div>
     </div>
 
-    <!-- 5. Ajustes Executados -->
+    <!-- 5. Ajustes -->
     <div class="section">
       <div class="section-title"><i class="fas fa-tools"></i> 5. Ajustes Executados</div>
       <div class="checkbox-group">
@@ -350,190 +350,145 @@
 
     <!-- Dados finais -->
     <div class="assinatura-row">
-      <div class="input-field">
-        <label>Data</label>
-        <input type="date" id="data_check" required>
-      </div>
-      <div class="input-field">
-        <label>KM atual</label>
-        <input type="text" id="km_check" placeholder="00000" inputmode="numeric">
-      </div>
-      <div class="input-field">
-        <label>Cliente</label>
-        <input type="text" id="cliente_nome" placeholder="Nome completo">
-      </div>
-      <div class="input-field">
-        <label>Responsável Técnico</label>
-        <input type="text" id="tecnico_nome" placeholder="Nome do técnico">
-      </div>
+      <div class="input-field"><label>Data</label><input type="date" id="data_check" required></div>
+      <div class="input-field"><label>KM atual</label><input type="text" id="km_check" placeholder="00000" inputmode="numeric"></div>
+      <div class="input-field"><label>Cliente</label><input type="text" id="cliente_nome" placeholder="Nome completo"></div>
+      <div class="input-field"><label>Responsável Técnico</label><input type="text" id="tecnico_nome" placeholder="Nome do técnico"></div>
     </div>
 
-    <!-- Botões de ação -->
+    <!-- CONCEITOS TÉCNICOS (exibição fixa) -->
+    <div class="conceitos-box">
+      <h3><i class="fas fa-graduation-cap"></i> CONCEITOS TÉCNICOS (uso interno / explicação ao cliente)</h3>
+      <p><strong>Alinhamento:</strong> Ajuste da geometria das rodas conforme especificação do fabricante, garantindo estabilidade, segurança e desgaste uniforme dos pneus.</p>
+      <p><strong>Cambagem (Camber):</strong> Ângulo da roda visto de frente. Negativa: topo para dentro (melhor curva). Positiva: topo para fora. Fora do padrão causa desgaste lateral.</p>
+      <p><strong>Caster:</strong> Ângulo do eixo de direção visto de lado. Positivo melhora estabilidade e retorno do volante. Diferença entre lados pode fazer o veículo puxar.</p>
+      <p><strong>Convergência (Toe-in):</strong> Rodas apontadas levemente para dentro. Excesso causa desgaste serrilhado e direção pesada.</p>
+      <p><strong>Divergência (Toe-out):</strong> Rodas apontadas para fora. Pode causar instabilidade e desgaste irregular dos pneus.</p>
+    </div>
+
     <div class="action-buttons">
-      <button type="button" class="btn btn-whatsapp" id="enviarWhatsApp">
-        <i class="fab fa-whatsapp"></i> Enviar WhatsApp
-      </button>
-      <button type="button" class="btn btn-pdf" id="gerarPDF">
-        <i class="fas fa-file-pdf"></i> Gerar PDF
-      </button>
+      <button type="button" class="btn btn-whatsapp" id="enviarWhatsApp"><i class="fab fa-whatsapp"></i> Enviar WhatsApp</button>
+      <button type="button" class="btn btn-pdf" id="gerarPDF"><i class="fas fa-file-pdf"></i> Gerar PDF</button>
     </div>
-    <div class="footer-note">
-      <i class="far fa-save"></i> Dados salvos automaticamente • 
-      <i class="far fa-check-circle"></i> Checklist Padrão Carvi Premium
-    </div>
+    <div class="footer-note"><i class="far fa-save"></i> Dados salvos automaticamente • Checklist Carvi Premium</div>
   </form>
 </div>
 
 <script>
   (function(){
     "use strict";
-
-    // ---------- PERSISTÊNCIA (localStorage) ----------
     const STORAGE_KEY = 'carvi_checklist_premium';
-
-    // Elementos que devem ser persistidos (todos os inputs, checkboxes, selects)
     const camposPersistiveis = [
-      // checkboxes
-      'sin_puxa', 'sin_volante', 'sin_vibracao', 'sin_retorno', 'sin_desgaste',
-      'ins_pressao', 'ins_desgaste', 'ins_folgas', 'ins_amortecedor', 'ins_buchas',
-      'est_bandejas', 'est_subchassi', 'est_colisao', 'est_torres',
-      'aj_toe', 'aj_cambagem', 'aj_caster', 'aj_volante',
-      'test_estavel', 'test_centralizado', 'test_puxar', 'test_retorno',
-      // inputs de texto / data / number
-      'sin_outros', 'geo_cambagem', 'geo_caster', 'geo_toe', 'geo_traseira',
-      'data_check', 'km_check', 'cliente_nome', 'tecnico_nome'
+      'sin_puxa','sin_volante','sin_vibracao','sin_retorno','sin_desgaste',
+      'ins_pressao','ins_desgaste','ins_folgas','ins_amortecedor','ins_buchas',
+      'est_bandejas','est_subchassi','est_colisao','est_torres',
+      'aj_toe','aj_cambagem','aj_caster','aj_volante',
+      'test_estavel','test_centralizado','test_puxar','test_retorno',
+      'sin_outros','geo_cambagem','geo_caster','geo_toe','geo_traseira',
+      'data_check','km_check','cliente_nome','tecnico_nome'
     ];
 
-    // Carregar dados salvos
     function carregarDadosSalvos() {
       const dados = localStorage.getItem(STORAGE_KEY);
       if (!dados) return;
-      
       try {
         const state = JSON.parse(dados);
         camposPersistiveis.forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
-          if (el.type === 'checkbox') {
-            el.checked = !!state[id];
-          } else {
-            if (state[id] !== undefined) el.value = state[id];
-          }
+          if (el.type === 'checkbox') el.checked = !!state[id];
+          else if (state[id] !== undefined) el.value = state[id];
         });
-      } catch (e) {
-        console.warn("Erro ao carregar dados salvos", e);
-      }
+      } catch(e) {}
     }
 
-    // Salvar estado atual no localStorage
     function salvarDados() {
       const state = {};
       camposPersistiveis.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (el.type === 'checkbox') {
-          state[id] = el.checked;
-        } else {
-          state[id] = el.value;
-        }
+        if (el.type === 'checkbox') state[id] = el.checked;
+        else state[id] = el.value;
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // Configurar listeners para salvar automaticamente
     function configurarPersistencia() {
       camposPersistiveis.forEach(id => {
         const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('change', salvarDados);
-        el.addEventListener('input', salvarDados);  // para campos de texto
+        if (el) {
+          el.addEventListener('change', salvarDados);
+          el.addEventListener('input', salvarDados);
+        }
       });
     }
 
-    // Limpar todos os dados (reset do formulário + limpar localStorage)
     function limparTodosDados() {
-      if (confirm('Tem certeza que deseja apagar todos os dados preenchidos?')) {
+      if (confirm('Apagar todos os dados preenchidos?')) {
         camposPersistiveis.forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
-          if (el.type === 'checkbox') {
-            el.checked = false;
-          } else {
-            el.value = '';
-          }
+          if (el.type === 'checkbox') el.checked = false;
+          else el.value = '';
         });
-        // Redefine data para hoje (padrão)
         const dataInput = document.getElementById('data_check');
-        if (dataInput) {
-          const today = new Date().toISOString().split('T')[0];
-          dataInput.value = today;
-        }
+        if (dataInput) dataInput.value = new Date().toISOString().split('T')[0];
         localStorage.removeItem(STORAGE_KEY);
       }
     }
 
-    // ---------- MÁSCARAS ----------
-    const kmInput = document.getElementById('km_check');
-    kmInput.addEventListener('input', function() {
-      this.value = this.value.replace(/\D/g, '').slice(0, 7);
+    // Máscaras
+    document.getElementById('km_check').addEventListener('input', function(e) {
+      this.value = this.value.replace(/\D/g, '').slice(0,7);
     });
-
-    // Data padrão hoje
     const dataInput = document.getElementById('data_check');
-    if (dataInput && !dataInput.value) {
-      const today = new Date().toISOString().split('T')[0];
-      dataInput.value = today;
-    }
+    if (dataInput && !dataInput.value) dataInput.value = new Date().toISOString().split('T')[0];
 
-    // ---------- COLETA DE DADOS (usado por WhatsApp e PDF) ----------
+    // Coleta de dados (inclui conceitos para o PDF)
     function coletarDados() {
-      const getCheckLabel = (id) => document.getElementById(id)?.checked ? '✅' : '❌';
-      
-      const sintomas = [];
-      if (document.getElementById('sin_puxa').checked) sintomas.push('Puxa para um lado');
-      if (document.getElementById('sin_volante').checked) sintomas.push('Volante desalinhado');
-      if (document.getElementById('sin_vibracao').checked) sintomas.push('Vibração');
-      if (document.getElementById('sin_retorno').checked) sintomas.push('Volante não retorna');
-      if (document.getElementById('sin_desgaste').checked) sintomas.push('Desgaste irregular');
-      const outrosSint = document.getElementById('sin_outros').value;
-      
+      const sintomas = []; 
+      if(document.getElementById('sin_puxa').checked) sintomas.push('Puxa para um lado');
+      if(document.getElementById('sin_volante').checked) sintomas.push('Volante desalinhado');
+      if(document.getElementById('sin_vibracao').checked) sintomas.push('Vibração');
+      if(document.getElementById('sin_retorno').checked) sintomas.push('Volante não retorna');
+      if(document.getElementById('sin_desgaste').checked) sintomas.push('Desgaste irregular');
+      const outros = document.getElementById('sin_outros').value;
+      const sintomasStr = sintomas.join(', ') + (outros ? ` / Outros: ${outros}` : '');
+
       const inspecao = [];
-      if (document.getElementById('ins_pressao').checked) inspecao.push('Pressão correta');
-      if (document.getElementById('ins_desgaste').checked) inspecao.push('Desgaste interno/externo');
-      if (document.getElementById('ins_folgas').checked) inspecao.push('Folgas');
-      if (document.getElementById('ins_amortecedor').checked) inspecao.push('Amortecedores OK');
-      if (document.getElementById('ins_buchas').checked) inspecao.push('Buchas/pivôs íntegros');
+      if(document.getElementById('ins_pressao').checked) inspecao.push('Pressão correta');
+      if(document.getElementById('ins_desgaste').checked) inspecao.push('Desgaste interno/externo');
+      if(document.getElementById('ins_folgas').checked) inspecao.push('Folgas');
+      if(document.getElementById('ins_amortecedor').checked) inspecao.push('Amortecedores OK');
+      if(document.getElementById('ins_buchas').checked) inspecao.push('Buchas/pivôs íntegros');
       
       const estrutura = [];
-      if (document.getElementById('est_bandejas').checked) estrutura.push('Bandejas alinhadas');
-      if (document.getElementById('est_subchassi').checked) estrutura.push('Subchassi centralizado');
-      if (document.getElementById('est_colisao').checked) estrutura.push('Sem colisão');
-      if (document.getElementById('est_torres').checked) estrutura.push('Torres íntegras');
+      if(document.getElementById('est_bandejas').checked) estrutura.push('Bandejas alinhadas');
+      if(document.getElementById('est_subchassi').checked) estrutura.push('Subchassi centralizado');
+      if(document.getElementById('est_colisao').checked) estrutura.push('Sem colisão');
+      if(document.getElementById('est_torres').checked) estrutura.push('Torres íntegras');
       
       const ajustes = [];
-      if (document.getElementById('aj_toe').checked) ajustes.push('Convergência');
-      if (document.getElementById('aj_cambagem').checked) ajustes.push('Cambagem');
-      if (document.getElementById('aj_caster').checked) ajustes.push('Caster');
-      if (document.getElementById('aj_volante').checked) ajustes.push('Centralização volante');
+      if(document.getElementById('aj_toe').checked) ajustes.push('Convergência');
+      if(document.getElementById('aj_cambagem').checked) ajustes.push('Cambagem');
+      if(document.getElementById('aj_caster').checked) ajustes.push('Caster');
+      if(document.getElementById('aj_volante').checked) ajustes.push('Centralização volante');
       
       const teste = [];
-      if (document.getElementById('test_estavel').checked) teste.push('Estável');
-      if (document.getElementById('test_centralizado').checked) teste.push('Volante centralizado');
-      if (document.getElementById('test_puxar').checked) teste.push('Sem puxar');
-      if (document.getElementById('test_retorno').checked) teste.push('Retorno normal');
-      
+      if(document.getElementById('test_estavel').checked) teste.push('Estável');
+      if(document.getElementById('test_centralizado').checked) teste.push('Volante centralizado');
+      if(document.getElementById('test_puxar').checked) teste.push('Sem puxar');
+      if(document.getElementById('test_retorno').checked) teste.push('Retorno normal');
+
       return {
-        sintomas: sintomas.join(', ') + (outrosSint ? ` / Outros: ${outrosSint}` : ''),
-        inspecao: inspecao.join(', '),
-        estrutura: estrutura.join(', '),
+        sintomas: sintomasStr, inspecao: inspecao.join(', '), estrutura: estrutura.join(', '),
         geometria: {
           cambagem: document.getElementById('geo_cambagem').value,
           caster: document.getElementById('geo_caster').value,
           toe: document.getElementById('geo_toe').value,
           traseira: document.getElementById('geo_traseira').value
         },
-        ajustes: ajustes.join(', '),
-        teste: teste.join(', '),
+        ajustes: ajustes.join(', '), teste: teste.join(', '),
         data: document.getElementById('data_check').value,
         km: document.getElementById('km_check').value,
         cliente: document.getElementById('cliente_nome').value,
@@ -541,25 +496,32 @@
       };
     }
 
+    // Texto dos conceitos (usado no WhatsApp e PDF)
+    const CONCEITOS_TEXTO = 
+      "📘 *CONCEITOS TÉCNICOS*\n" +
+      "• Alinhamento: Ajuste da geometria das rodas.\n" +
+      "• Cambagem: Ângulo vertical da roda (negativa = topo p/ dentro).\n" +
+      "• Caster: Ângulo do eixo de direção (positivo = estabilidade).\n" +
+      "• Convergência (Toe-in): Rodas apontadas p/ dentro.\n" +
+      "• Divergência (Toe-out): Rodas apontadas p/ fora.";
+
     function montarMensagem(dados) {
       return `*CHECKLIST CARVI PREMIUM - ALINHAMENTO*%0A%0A` +
-             `*1. Sintomas:* ${dados.sintomas || 'Nenhum'}%0A` +
-             `*2. Inspeção:* ${dados.inspecao || 'Não verificado'}%0A` +
-             `*3. Estrutura:* ${dados.estrutura || 'Não verificado'}%0A` +
-             `*4. Geometria:*%0A   Cambagem: ${dados.geometria.cambagem || '-'}%0A   Caster: ${dados.geometria.caster || '-'}%0A   Toe: ${dados.geometria.toe || '-'}%0A   Traseira: ${dados.geometria.traseira || '-'}%0A` +
-             `*5. Ajustes:* ${dados.ajustes || 'Nenhum'}%0A` +
-             `*6. Teste Final:* ${dados.teste || 'Não realizado'}%0A%0A` +
-             `*Data:* ${dados.data}  |  *KM:* ${dados.km}%0A` +
-             `*Cliente:* ${dados.cliente}%0A` +
-             `*Técnico:* ${dados.tecnico}%0A%0A` +
-             `_Checklist digital Carvi Auto Center_ 🛞`;
+        `*1. Sintomas:* ${dados.sintomas || 'Nenhum'}%0A` +
+        `*2. Inspeção:* ${dados.inspecao || 'Não verificado'}%0A` +
+        `*3. Estrutura:* ${dados.estrutura || 'Não verificado'}%0A` +
+        `*4. Geometria:*%0A   Cambagem: ${dados.geometria.cambagem || '-'}%0A   Caster: ${dados.geometria.caster || '-'}%0A   Toe: ${dados.geometria.toe || '-'}%0A   Traseira: ${dados.geometria.traseira || '-'}%0A` +
+        `*5. Ajustes:* ${dados.ajustes || 'Nenhum'}%0A` +
+        `*6. Teste Final:* ${dados.teste || 'Não realizado'}%0A%0A` +
+        `*Data:* ${dados.data}  |  *KM:* ${dados.km}%0A` +
+        `*Cliente:* ${dados.cliente}%0A*Técnico:* ${dados.tecnico}%0A%0A` +
+        `${CONCEITOS_TEXTO.replace(/\n/g, '%0A')}%0A%0A` +
+        `_Checklist digital Carvi Auto Center_ 🛞`;
     }
 
-    // ---------- EVENTOS ----------
     document.getElementById('enviarWhatsApp').addEventListener('click', function() {
       const dados = coletarDados();
-      const msg = montarMensagem(dados);
-      window.open(`https://wa.me/5583991118170?text=${msg}`, '_blank');
+      window.open(`https://wa.me/5583991118170?text=${montarMensagem(dados)}`, '_blank');
     });
 
     document.getElementById('gerarPDF').addEventListener('click', async function() {
@@ -570,77 +532,56 @@
       const logoImg = new Image();
       logoImg.crossOrigin = 'Anonymous';
       logoImg.src = 'https://i.imgur.com/eVThwv0.png';
-      
-      await new Promise((resolve) => {
-        logoImg.onload = resolve;
-        setTimeout(resolve, 800);
-      });
+      await new Promise(resolve => { logoImg.onload = resolve; setTimeout(resolve, 800); });
 
       doc.addImage(logoImg, 'PNG', 15, 10, 25, 25);
-      doc.setFontSize(22);
-      doc.setTextColor(255, 107, 0);
-      doc.text('CARVI AUTO CENTER', 45, 22);
-      doc.setFontSize(12);
-      doc.setTextColor(80, 80, 80);
-      doc.text('Checklist Premium - Alinhamento Automotivo', 45, 30);
+      doc.setFontSize(22); doc.setTextColor(255,107,0); doc.text('CARVI AUTO CENTER', 45, 22);
+      doc.setFontSize(12); doc.setTextColor(80); doc.text('Checklist Premium - Alinhamento Automotivo', 45, 30);
       
       let y = 50;
-      const lineHeight = 7;
-      
       function addSection(title, content) {
-        doc.setFont(undefined, 'bold');
-        doc.setTextColor(255, 107, 0);
-        doc.text(title, 15, y);
-        y += 6;
-        doc.setFont(undefined, 'normal');
-        doc.setTextColor(60, 60, 60);
+        doc.setFont(undefined, 'bold'); doc.setTextColor(255,107,0); doc.text(title, 15, y); y+=6;
+        doc.setFont(undefined, 'normal'); doc.setTextColor(60);
         const lines = doc.splitTextToSize(content || '---', 180);
-        doc.text(lines, 15, y);
-        y += lines.length * lineHeight + 4;
+        doc.text(lines, 15, y); y += lines.length * 7 + 4;
       }
-
-      addSection('1. Sintomas do Cliente', dados.sintomas || 'Nenhum');
-      addSection('2. Inspeção Técnica', dados.inspecao || 'Não verificado');
-      addSection('3. Estrutura Veicular', dados.estrutura || 'Não verificado');
+      addSection('1. Sintomas do Cliente', dados.sintomas);
+      addSection('2. Inspeção Técnica', dados.inspecao);
+      addSection('3. Estrutura Veicular', dados.estrutura);
+      doc.setFont(undefined, 'bold'); doc.setTextColor(255,107,0); doc.text('4. Geometria (Máquina)', 15, y); y+=6;
+      doc.setFont(undefined, 'normal'); doc.setTextColor(60);
+      doc.text(`Cambagem: ${dados.geometria.cambagem || '-'}    Caster: ${dados.geometria.caster || '-'}    Toe: ${dados.geometria.toe || '-'}`, 15, y); y+=7;
+      doc.text(`Traseira: ${dados.geometria.traseira || '-'}`, 15, y); y+=12;
+      addSection('5. Ajustes Executados', dados.ajustes);
+      addSection('6. Teste Final', dados.teste);
+      y+=5;
+      doc.setFontSize(11); doc.setTextColor(100);
+      doc.text(`Data: ${dados.data}   |   KM: ${dados.km}`, 15, y); y+=8;
+      doc.text(`Cliente: ${dados.cliente || '___________________'}`, 15, y); y+=8;
+      doc.text(`Responsável Técnico: ${dados.tecnico || '___________________'}`, 15, y); y+=12;
       
-      doc.setFont(undefined, 'bold');
-      doc.setTextColor(255, 107, 0);
-      doc.text('4. Geometria (Máquina)', 15, y);
-      y += 6;
-      doc.setFont(undefined, 'normal');
-      doc.setTextColor(60, 60, 60);
-      doc.text(`Cambagem: ${dados.geometria.cambagem || '-'}    Caster: ${dados.geometria.caster || '-'}    Toe: ${dados.geometria.toe || '-'}`, 15, y);
-      y += 7;
-      doc.text(`Traseira: ${dados.geometria.traseira || '-'}`, 15, y);
-      y += 12;
+      // Adiciona os conceitos técnicos no PDF (segunda página ou na mesma se couber)
+      if (y > 240) { doc.addPage(); y = 20; }
+      doc.setFontSize(14); doc.setTextColor(255,107,0); doc.text('CONCEITOS TÉCNICOS', 15, y); y+=8;
+      doc.setFontSize(11); doc.setTextColor(60);
+      const conceitos = [
+        "Alinhamento: Ajuste da geometria das rodas conforme especificação do fabricante, garantindo estabilidade, segurança e desgaste uniforme dos pneus.",
+        "Cambagem (Camber): Ângulo da roda visto de frente. Negativa: topo para dentro (melhor curva). Positiva: topo para fora. Fora do padrão causa desgaste lateral.",
+        "Caster: Ângulo do eixo de direção visto de lado. Positivo melhora estabilidade e retorno do volante. Diferença entre lados pode fazer o veículo puxar.",
+        "Convergência (Toe-in): Rodas apontadas levemente para dentro. Excesso causa desgaste serrilhado e direção pesada.",
+        "Divergência (Toe-out): Rodas apontadas para fora. Pode causar instabilidade e desgaste irregular dos pneus."
+      ];
+      conceitos.forEach(c => { const lines = doc.splitTextToSize(c, 180); doc.text(lines, 15, y); y += lines.length * 6 + 3; });
       
-      addSection('5. Ajustes Executados', dados.ajustes || 'Nenhum');
-      addSection('6. Teste Final', dados.teste || 'Não realizado');
-      
-      y += 5;
-      doc.setFontSize(11);
-      doc.setTextColor(100, 100, 100);
-      doc.text(`Data: ${dados.data}   |   KM: ${dados.km}`, 15, y);
-      y += 8;
-      doc.text(`Cliente: ${dados.cliente || '_________________________'}`, 15, y);
-      y += 8;
-      doc.text(`Responsável Técnico: ${dados.tecnico || '_________________________'}`, 15, y);
-      
-      doc.setFontSize(9);
-      doc.setTextColor(150);
+      doc.setFontSize(9); doc.setTextColor(150);
       doc.text('Carvi Auto Center - Av. Maximiano Figueiredo, 348, Centro, João Pessoa - PB', 15, 280);
-      
       doc.save(`Checklist_Carvi_${dados.data.replace(/-/g,'')}.pdf`);
     });
 
     document.getElementById('limparDadosBtn').addEventListener('click', limparTodosDados);
-
-    // Inicialização
     carregarDadosSalvos();
     configurarPersistencia();
-    
-    // Garante que a data seja salva também (caso o valor padrão tenha sido setado)
-    salvarDados();
+    salvarDados(); // garante data inicial
   })();
 </script>
 </body>
